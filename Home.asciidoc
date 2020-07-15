@@ -17,3 +17,15 @@ Get-CimInstance -Classname Win32_NetworkAdapterConfiguration
 Get-CimInstance -Classname Win32_NetworkAdapterConfiguration -ComputerName LON-DC1
 Get-WmiObject -namespace root\cimv2 -list |Where Name -like '*group*' |Sort Name
 Get-CimInstance -ClassName Win32_Group -ComputerName LON-DC1
+
+
+To restart LON-**DC1, type the following command in the **Windows PowerShell console, and then press Enter:
+Invoke-CimMethod –ClassName Win32_OperatingSystem –ComputerName LON-DC1 –MethodName Reboot**Notice theresponse that shows **ReturnValue=0 and PSComputerName =LON-DC1. 
+
+View Windows Remote Management Startup Type
+Expand Services and Applications, and then click Services. Locate the Windows Remote Management (WS-Management) service, and then note the Startup Type. (The service is also known by the WinRM abbreviation, which is called out in the service description).
+
+Change WS-Management Startup Type
+To change the start mode of the specified service, type the command listed below, in the Windows PowerShell console, and then press Enter.
+Get-WmiObject –Class Win32_Service –Filter "Name='WinRM'" |
+Invoke-WmiMethod –Name ChangeStartMode –Argument 'Automatic'
