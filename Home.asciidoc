@@ -1,0 +1,19 @@
+Welcome to the Demo wiki!
+Get-Wmiobject -namespace root\cimv2 -list | where Name -like '*win32_networkadapterconfiguration*'| Sort Name
+Get-WmiObject -Class Win32_NetworkAdapterConfiguration | Where DHCPEnabled -eq $False |Select IPAddress
+Get-Wmiobject -namespace root\cimv2 -list | where Name -like '*Operating*' | sort Name
+Get-WmiObject -Class Win32_OperatingSystem | Get-member
+Get-Wmiobject -namespace root\cimv2 -list | where Name -like '*System*' | sort Name
+Get-WmiObject -class Win32_ComputerSystem |Format-List -Property *
+Get-WmiObject -class Win32_ComputerSystem |Select Manufacturer,Model,@{n='RAM';e={$PSItem.TotalPhysicalMemory/1GB}}
+Get-Wmiobject -namespace root\cimv2 -list | where Name -like '*service*' | sort Name
+Get-WmiObject -Class Win32_Service -Filter "Name LIKE 'S*'"|Select Name,Displayname,State
+Get-WmiObject -namespace root\cimv2 -list |Where Name -like '*user*' |Sort Name
+Get-CimInstance -Class Win32_UserAccount |Get-Member
+Get-CimInstance -Class Win32_UserAccount |Format-Table -Property Caption,Domain,SID,FullName,Name
+Get-WmiObject -namespace root\cimv2 -list |Where Name -like '*bios*' |Sort Name
+Get-CimInstance -Class Win32_BIOS
+Get-CimInstance -Classname Win32_NetworkAdapterConfiguration
+Get-CimInstance -Classname Win32_NetworkAdapterConfiguration -ComputerName LON-DC1
+Get-WmiObject -namespace root\cimv2 -list |Where Name -like '*group*' |Sort Name
+Get-CimInstance -ClassName Win32_Group -ComputerName LON-DC1
